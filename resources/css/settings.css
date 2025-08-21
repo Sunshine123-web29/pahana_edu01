@@ -1,0 +1,78 @@
+/* ---------- Root ---------- */
+.root {
+    -fx-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #f6f9ff, #eef2f7);
+    -fx-text-fill: #0f172a;
+}
+
+/* ---------- Toolbar / heading ---------- */
+.toolbar {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.08), 18, 0.35, 0, 6);
+}
+.heading {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+/* ---------- Card ---------- */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.08), 22, 0.35, 0, 8);
+}
+
+/* ---------- Inputs ---------- */
+.text-field, .text-area {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 8 10;
+}
+.text-area { -fx-pref-row-count: 3; }
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #0ea5e9;
+    -fx-effect: dropshadow(gaussian, rgba(14,165,233,0.30), 10, 0.35, 0, 2);
+}
+
+/* ---------- Footer buttons ---------- */
+.neutral-button {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #111827;
+    -fx-font-weight: 700;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+.neutral-button:hover { -fx-background-color: #dfe3e8; }
+.neutral-button:pressed { -fx-background-color: #cbd5e1; }
+
+.success-button {
+    -fx-background-color: linear-gradient(to bottom, #22c55e, #16a34a);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+.success-button:hover { -fx-background-color: linear-gradient(to bottom, #1fb454, #148b3e); }
+.success-button:pressed { -fx-background-color: #127a37; }
+
+/* ---------- Optional: dark mode (toggle by adding 'dark' to root) ---------- */
+.root.dark {
+    -fx-background-color: linear-gradient(to bottom right, #0b1220, #111827);
+    -fx-text-fill: #e5e7eb;
+}
+.root.dark .toolbar { -fx-background-color: #0f172a; }
+.root.dark .heading { -fx-text-fill: #e5e7eb; }
+.root.dark .card { -fx-background-color: #0b1220; }
+.root.dark .text-field, .root.dark .text-area {
+    -fx-background-color: #0b1220;
+    -fx-border-color: #334155;
+    -fx-text-fill: #e5e7eb;
+}
+.root.dark .neutral-button { -fx-background-color: #334155; -fx-text-fill: #e5e7eb; }

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.DashboardContentController"
+      stylesheets="@/css/dashboard.css"
+      spacing="12">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <!-- Heading + toolbar moved to top-right -->
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="heading-wrap">
+        <Label text="📊 Dashboard" styleClass="heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="8" alignment="CENTER_RIGHT" styleClass="toolbar">
+            <Label text="Range:"/>
+            <ChoiceBox fx:id="rangeChoice"/>
+            <Button text="Refresh" onAction="#onRefresh" styleClass="btn-refresh"/>
+        </HBox>
+    </HBox>
+
+    <!-- KPI grid (clean 2x2 or 4 across) -->
+    <GridPane hgap="12" vgap="12" styleClass="kpi-grid">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <VBox GridPane.columnIndex="0" styleClass="card kpi">
+            <Label text="Today Sales" styleClass="kpi-title"/>
+            <Label fx:id="kpiTodaySales" text="0.00" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="1" styleClass="card kpi">
+            <Label text="This Month" styleClass="kpi-title"/>
+            <Label fx:id="kpiMonthSales" text="0.00" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="2" styleClass="card kpi">
+            <Label text="Bills" styleClass="kpi-title"/>
+            <Label fx:id="kpiBillsCount" text="0" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="3" styleClass="card kpi">
+            <Label text="Customers" styleClass="kpi-title"/>
+            <Label fx:id="kpiCustomers" text="0" styleClass="kpi-value"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Main: Trend full-width, then two cards, then recent full-width -->
+    <VBox spacing="12">
+        <!-- Sales Trend (full width now) -->
+        <VBox styleClass="card">
+            <Label text="Sales Trend" styleClass="card-title"/>
+            <LineChart fx:id="salesLine" animated="false" createSymbols="false">
+                <xAxis><CategoryAxis label="Date"/></xAxis>
+                <yAxis><NumberAxis label="Amount (Rs)"/></yAxis>
+            </LineChart>
+        </VBox>
+
+        <!-- Top Items (left) + Sales by Customer (right) -->
+        <HBox spacing="12">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                <Label text="Top Items" styleClass="card-title"/>
+                <BarChart fx:id="topItemsBar" animated="false">
+                    <xAxis><CategoryAxis label="Item"/></xAxis>
+                    <yAxis><NumberAxis label="Sales (Rs)"/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <VBox styleClass="card" prefWidth="380">
+                <Label text="Sales by Customer" styleClass="card-title"/>
+                <PieChart fx:id="customerPie" labelsVisible="true"/>
+            </VBox>
+        </HBox>
+
+        <!-- Recent Bills (full width) -->
+        <VBox styleClass="card">
+            <Label text="Recent Bills" styleClass="card-title"/>
+            <TableView fx:id="recentTable" prefHeight="240">
+                <columns>
+                    <TableColumn fx:id="colBillId" text="Bill #" prefWidth="80"/>
+                    <TableColumn fx:id="colBillDate" text="Date" prefWidth="140"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="160"/>
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,97 @@
+/* ---------- Root ---------- */
+.root {
+    -fx-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #f6f9ff, #eef2f7);
+    -fx-text-fill: #0f172a;
+}
+
+/* ---------- Header bar ---------- */
+.header {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.08), 18, 0.35, 0, 6);
+}
+.brand {
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #111827;
+}
+.profile-name {
+    -fx-text-fill: #334155;
+    -fx-font-weight: 600;
+    -fx-padding: 0 10 0 0;
+}
+/* avatar next to the sign-out button */
+.header .avatar {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 6, 0.3, 0, 1);
+}
+
+/* Sign out button (in header) */
+.logout-btn.header-logout {
+    -fx-background-color: linear-gradient(to bottom, #ef4444, #dc2626);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+.logout-btn.header-logout:hover { -fx-background-color: linear-gradient(to bottom, #f05959, #e03b3b); }
+.logout-btn.header-logout:pressed { -fx-background-color: #b91c1c; }
+
+/* ---------- Sidebar (left rail) ---------- */
+.sidebar {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 1 0 0;
+}
+.menu-title {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-letter-spacing: 0.8px;
+    -fx-padding: 0 8 6 8;
+}
+
+/* Sidebar buttons */
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0f172a;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-weight: 600;
+    -fx-padding: 10 12;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.menu-btn:hover {
+    -fx-background-color: rgba(99,102,241,0.10); /* indigo tint */
+}
+.menu-btn:focused {
+    -fx-border-color: #6366f1;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+.menu-btn.active {
+    -fx-background-color: linear-gradient(to right, #6366f1, #22c55e); /* indigo → green */
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.35), 18, 0.3, 0, 4);
+}
+
+/* ---------- Main content wrapper ---------- */
+.content-wrap {
+    -fx-padding: 18;
+}
+.content-anchor {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.08), 24, 0.35, 0, 8);
+    -fx-padding: 16;
+}
+
+/* Optional: subtle scrollbars inside content */
+.content-anchor .scroll-bar:vertical .thumb,
+.content-anchor .scroll-bar:horizontal .thumb {
+    -fx-background-color: rgba(15,23,42,0.25);
+    -fx-background-radius: 6;
+}
+
+/* Utility if you right-align totals columns in tables placed here */
+#colTotal { -fx-alignment: CENTER-RIGHT; }

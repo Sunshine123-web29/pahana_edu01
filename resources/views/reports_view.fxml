@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ReportsController"
+            stylesheets="@/css/reports.css">
+
+    <!-- TOP: title + filters right-aligned -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label text="📊 Reports" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="From:"/>
+            <DatePicker fx:id="fromDate"/>
+            <Label text="To:"/>
+            <DatePicker fx:id="toDate"/>
+            <Button text="Generate Report" onAction="#onGenerate" styleClass="primary-button"/>
+            <Button text="Export to CSV" onAction="#onExport" styleClass="success-button"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: table in a card -->
+    <center>
+        <StackPane styleClass="card">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <TableView fx:id="reportTable" prefHeight="420">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="260"/>
+                    <TableColumn fx:id="colTotal" id="colTotal" text="Total" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </StackPane>
+    </center>
+
+    <!-- BOTTOM: summary aligned right -->
+    <bottom>
+        <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="footer">
+            <padding><Insets top="10" right="16" bottom="16" left="16"/></padding>
+            <Label text="Total Sales:" styleClass="summary-label"/>
+            <Label fx:id="totalSalesLbl" text="0.00" styleClass="grand-value"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.CustomerController"
+            stylesheets="/css/customers.css">
+
+    <!-- Top: title + search (moved search to header, right-aligned) -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+            <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+            <Label text="👥 Customers" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search by name, email, phone..." HBox.hgrow="ALWAYS" />
+            <Button text="Search" onAction="#onSearch" styleClass="primary-button"/>
+        </HBox>
+    </top>
+
+    <!-- Center: table in a card, with overlay placeholder -->
+    <center>
+        <StackPane styleClass="card">
+            <VBox spacing="8">
+                <TableView fx:id="customerTable" prefHeight="360">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="70"/>
+                        <TableColumn fx:id="nameColumn" text="Name" prefWidth="180"/>
+                        <TableColumn fx:id="emailColumn" text="Email" prefWidth="220"/>
+                        <TableColumn fx:id="phoneColumn" text="Phone" prefWidth="140"/>
+                        <TableColumn fx:id="addressColumn" text="Address" prefWidth="240"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Overlay placeholder (toggle visible=true/false in controller as you already do) -->
+            <Label fx:id="placeholderLabel"
+                   text="No customers found."
+                   visible="false"
+                   styleClass="placeholder"
+                   StackPane.alignment="CENTER"/>
+        </StackPane>
+    </center>
+
+    <!-- Bottom: actions moved to footer, right-aligned -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="footer">
+            <padding><Insets top="10" right="16" bottom="16" left="16"/></padding>
+            <Button text="Add" onAction="#onAdd" styleClass="success-button"/>
+            <Button text="Update" onAction="#onUpdate" styleClass="warning-button"/>
+            <Button text="Delete" onAction="#onDelete" styleClass="danger-button"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

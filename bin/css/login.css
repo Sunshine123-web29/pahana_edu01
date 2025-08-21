@@ -1,0 +1,108 @@
+/* ---------- Root ---------- */
+.root {
+    -fx-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #f6f9ff, #eef2f7);
+    -fx-text-fill: #0f172a;
+}
+
+/* ---------- Top app bar ---------- */
+.appbar {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.08), 18, 0.35, 0, 6);
+}
+.brand {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+}
+
+/* ---------- Main content row ---------- */
+.content { /* HBox */
+    -fx-background-insets: 0;
+}
+
+/* ---------- Login card ---------- */
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.10), 22, 0.35, 0, 8);
+}
+.login-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0ea5e9; /* cyan accent */
+    -fx-padding: 0 0 8 0;
+}
+
+/* ---------- Labels & inputs ---------- */
+.label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+    -fx-font-weight: 600;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 10 12;
+    -fx-font-size: 13px;
+    -fx-prompt-text-fill: #94a3b8;
+}
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #0ea5e9;
+    -fx-effect: dropshadow(gaussian, rgba(14,165,233,0.30), 10, 0.35, 0, 2);
+}
+
+/* ---------- Primary button ---------- */
+.login-button {
+    -fx-background-color: linear-gradient(to bottom, #22c55e, #16a34a);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-padding: 10 18;
+    -fx-background-radius: 10;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0.25, 0, 2);
+}
+.login-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #1fb454, #148b3e);
+}
+.login-button:pressed {
+    -fx-background-color: #127a37;
+}
+
+/* ---------- Errors ---------- */
+.error-label {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Illustration (right) ---------- */
+.illustration {
+    -fx-background-radius: 22;
+}
+/* Rectangle overlay on the image */
+.img-overlay {
+    -fx-fill: linear-gradient(to bottom right, rgba(15,23,42,0.08), rgba(14,165,233,0.08));
+    -fx-stroke-width: 0;
+    -fx-opacity: 1;
+}
+
+/* ---------- Small screens tweak (optional) ---------- */
+@media screen and (max-width: 900px) {
+    .content {
+        -fx-spacing: 16;
+    }
+    .login-card {
+        -fx-background-radius: 12;
+    }
+}

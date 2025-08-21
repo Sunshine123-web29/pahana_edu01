@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml">
+    <center>
+        <Label text="Welcome to Staff Dashboard" style="-fx-font-size: 20px;"/>
+    </center>
+</BorderPane>

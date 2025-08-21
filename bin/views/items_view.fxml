@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ItemsController"
+            stylesheets="/css/items.css">
+
+    <!-- Top: title + search on the right -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+            <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+            <Label text="📦 Items" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search by name, price, or quantity" HBox.hgrow="ALWAYS"/>
+            <Button text="Search" onAction="#onSearch" styleClass="primary-button"/>
+        </HBox>
+    </top>
+
+    <!-- Center: table in a card with overlay placeholder -->
+    <center>
+        <StackPane styleClass="card">
+            <TableView fx:id="itemTable" prefHeight="420">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="70"/>
+                    <TableColumn fx:id="nameColumn" text="Item" prefWidth="220"/>
+                    <TableColumn fx:id="pricePerUnitColumn" text="Price / Unit" prefWidth="120"/>
+                    <TableColumn fx:id="totalItemsColumn" text="Total Items" prefWidth="110"/>
+                    <TableColumn fx:id="totalColumn" text="Total" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <!-- Toggle visible in controller as you already do -->
+            <Label fx:id="placeholderLabel"
+                   text="No items available."
+                   visible="false"
+                   styleClass="placeholder"
+                   StackPane.alignment="CENTER"/>
+        </StackPane>
+    </center>
+
+    <!-- Bottom: actions on the right -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="footer">
+            <padding><Insets top="10" right="16" bottom="16" left="16"/></padding>
+            <Button text="Add" onAction="#onAdd" styleClass="success-button"/>
+            <Button text="Update" onAction="#onUpdate" styleClass="warning-button"/>
+            <Button text="Delete" onAction="#onDelete" styleClass="danger-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BillingController"
+            stylesheets="@/css/billing.css">
+
+    <!-- TOP: title + filters (customer / tax / discount) -->
+    <top>
+        <VBox spacing="8">
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                <Label text="🧾 Create Bill" styleClass="heading"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Customer:"/>
+                <ComboBox fx:id="customerCombo" prefWidth="260" />
+                <Label text="Tax %:"/>
+                <TextField fx:id="taxField" promptText="0" prefWidth="70"/>
+                <Label text="Discount:"/>
+                <TextField fx:id="discountField" promptText="0.00" prefWidth="90"/>
+            </HBox>
+
+            <!-- Item entry row -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="subbar">
+                <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+                <Label text="Item:"/>
+                <ComboBox fx:id="itemCombo" prefWidth="300"/>
+                <Label text="Qty:"/>
+                <TextField fx:id="qtyField" promptText="1" prefWidth="80"/>
+                <Button text="Add Item" onAction="#onAddItem" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: table inside a card -->
+    <center>
+        <StackPane styleClass="card">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <TableView fx:id="billTable" prefHeight="360">
+                <columns>
+                    <TableColumn fx:id="colName" text="Item" prefWidth="260"/>
+                    <TableColumn fx:id="colPrice" id="colPrice" text="Price/Unit" prefWidth="140"/>
+                    <TableColumn fx:id="colQty" text="Qty" prefWidth="90"/>
+                    <TableColumn fx:id="colLine" id="colLine" text="Line Total" prefWidth="160"/>
+                </columns>
+            </TableView>
+        </StackPane>
+    </center>
+
+    <!-- BOTTOM: totals bar + actions -->
+    <bottom>
+        <HBox spacing="14" alignment="CENTER_RIGHT" styleClass="footer">
+            <padding><Insets top="10" right="16" bottom="16" left="16"/></padding>
+
+            <Label text="Subtotal:"/>
+            <Label fx:id="subtotalLbl" text="0.00" styleClass="muted-val"/>
+
+            <Label text="Tax:"/>
+            <Label fx:id="taxLbl" text="0.00" styleClass="muted-val"/>
+
+            <Label text="Discount:"/>
+            <Label fx:id="discountLbl" text="0.00" styleClass="muted-val"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Label text="Grand Total:" styleClass="grand-label"/>
+            <Label fx:id="grandTotalLbl" text="0.00" styleClass="grand-value"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Save Bill" onAction="#onSave" styleClass="success-button"/>
+            <Button text="Clear" onAction="#onClear" styleClass="neutral-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

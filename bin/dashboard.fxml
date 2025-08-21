@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController"
+            stylesheets="@/css/dashboard.css">
+
+    <!-- TOP: brand/header bar with avatar next to Sign Out -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+
+            <ImageView fitHeight="20" fitWidth="20" preserveRatio="true" smooth="true">
+                <image><Image url="@/images/lock.png"/></image>
+            </ImageView>
+            <Label text="Pahana Edu — Admin" styleClass="brand"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Admin User" styleClass="profile-name"/>
+
+            <!-- Avatar placed close to the Sign Out button -->
+            <ImageView fitHeight="28" fitWidth="28" preserveRatio="true" smooth="true" styleClass="avatar">
+                <clip><Circle radius="14" centerX="14" centerY="14"/></clip>
+                <image><Image url="@/images/profile.png"/></image>
+            </ImageView>
+
+            <Button text="🚪 Sign Out" onAction="#logout" styleClass="logout-btn header-logout"/>
+        </HBox>
+    </top>
+
+    <!-- LEFT: compact nav rail -->
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
+            <Label text="Menu" styleClass="menu-title"/>
+
+            <Button fx:id="btnDashboard" text="🏠 Dashboard" onAction="#loadDashboard" styleClass="menu-btn"/>
+            <Button fx:id="btnCustomers" text="👥 Customers" onAction="#loadViewCustomers" styleClass="menu-btn"/>
+            <Button fx:id="btnItems" text="📦 Items" onAction="#loadItems" styleClass="menu-btn"/>
+            <Button fx:id="btnBilling" text="🧾 Billing" onAction="#loadBilling" styleClass="menu-btn"/>
+            <Button fx:id="btnReports" text="📊 Reports" onAction="#loadReports" styleClass="menu-btn"/>
+            <Button fx:id="btnSettings" text="⚙️ Settings" onAction="#loadSettings" styleClass="menu-btn"/>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER: main work area -->
+    <center>
+        <StackPane styleClass="content-wrap">
+            <AnchorPane fx:id="contentArea" styleClass="content-anchor"/>
+        </StackPane>
+    </center>
+
+</BorderPane>

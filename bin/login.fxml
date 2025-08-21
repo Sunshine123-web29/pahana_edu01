@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.LoginController"
+            stylesheets="@/css/login.css">
+
+    <!-- TOP: simple brand bar -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="appbar">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <ImageView fitHeight="20" fitWidth="20" preserveRatio="true" smooth="true">
+                <image><Image url="@/images/lock.png"/></image>
+            </ImageView>
+            <Label text="Pahana Edu" styleClass="brand"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: changed order -> login (left) | image (right) -->
+    <center>
+        <HBox alignment="CENTER" spacing="28" styleClass="content">
+            <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+            <!-- LOGIN CARD (left) -->
+            <VBox alignment="CENTER_LEFT" spacing="14" styleClass="login-card" maxWidth="360">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                <Label text="Sign in" styleClass="login-title"/>
+
+                <VBox spacing="6" maxWidth="320">
+                    <Label text="Username" styleClass="label"/>
+                    <TextField fx:id="usernameField" promptText="Enter username" styleClass="text-field"/>
+                </VBox>
+
+                <VBox spacing="6" maxWidth="320">
+                    <Label text="Password" styleClass="label"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter password" styleClass="password-field"/>
+                </VBox>
+
+                <Button text="Log In" onAction="#onLoginClick" styleClass="login-button"/>
+                <Label fx:id="errorLabel" text="" styleClass="error-label"/>
+            </VBox>
+
+            <!-- ILLUSTRATION (right) -->
+            <StackPane styleClass="illustration" maxWidth="360" maxHeight="440">
+                <ImageView fitHeight="440" fitWidth="320" preserveRatio="true" smooth="true">
+                    <image><Image url="@/images/books.jpg"/></image>
+                </ImageView>
+                <!-- soft overlay for distinct look -->
+                <Rectangle width="320" height="440" arcWidth="22" arcHeight="22" styleClass="img-overlay"/>
+            </StackPane>
+        </HBox>
+    </center>
+</BorderPane>
